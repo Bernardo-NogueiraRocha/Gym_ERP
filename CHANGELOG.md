@@ -4,6 +4,20 @@ Notable changes to Gym ERP are documented here. This file follows [Keep a Change
 
 ## [Unreleased]
 
+## [0.1.14] - 2026-11-24
+
+### Added
+- Attend workout
+  - Progress bar
+  - Duration (current, pause, set duration options)
+  - Date picker
+  - Exercise selector for adding exercises to current workout session
+  - Apply to remaining sets options, copying weight and repetitions.
+
+### Changed
+- Attend workout organization into components
+
+## [0.1.13] - 2026-11-20
 ### Security
 
 - Removed debug logging that exposed passwords, session tokens, and personal data.

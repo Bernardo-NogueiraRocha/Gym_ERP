@@ -12,9 +12,9 @@ Gym ERP is a web-based management system for fitness centers. It brings together
 - Role-based access control.
 
 ### Gym Management
-- Student and professional management.
+- Student and professional registration, with administrator approval for professionals.
 - Membership plans.
-- Class and schedule management.
+- Class and schedule schema groundwork; operational workflows are not complete.
 
 ### Workout Management
 - Student workout requests.
@@ -22,9 +22,9 @@ Gym ERP is a web-based management system for fitness centers. It brings together
 - Workout session logging and history
 
 ### Financial Management
-- Membership checkout.
-- Payment status tracking.
-- Financial records and reporting.
+- Membership subscription records and payment schedules (no external payment collection).
+- Payment status fields and account display.
+- Expense tracking and financial reporting are not complete workflows yet.
 
 > The application is under active development. Some workflows and dashboard capabilities are incomplete; see [TODO.md](TODO.md).
 
@@ -117,10 +117,14 @@ This starts PostgreSQL and the containerized application on port 3000. To stop t
 
 ## Project documentation
 
+- [Documentation index](docs/README.md) — documentation map and conventions
 - [TODO.md](TODO.md) — current backlog and project priorities
 - [CHANGELOG.md](CHANGELOG.md) — notable project changes
 - [`docs/deployment.md`](docs/deployment.md) — environment variables, database, email, and release checklist
-- [`docs/`](docs/) — product, database, and system design notes
+- [`docs/product/`](docs/product/) — vision, current features, and proposed direction
+- [`docs/architecture/`](docs/architecture/) — architecture, authorization, and design decisions
+- [`docs/Database_model.md`](docs/Database_model.md) — current database schema reference
+- [`docs/development/`](docs/development/) — local setup, testing, and contribution guidance
 
 ## License
 

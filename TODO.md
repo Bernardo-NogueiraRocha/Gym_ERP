@@ -30,15 +30,18 @@ Current backlog for Gym ERP. Items marked complete reflect functionality or infr
 - [~] Finish workout assignment and editing workflows, including authorization for assigned students.
 - [X] Implement workout-session logging for performed sets, repetitions, and weights.
 - [X] Complete the attend-workout page and connect it to workout-session tracking.
-- [ ] Add an exercise search mechanism in attend workout
+- [X] Add an exercise search mechanism in attend workout
 - [ ] Add cardio based exercises (don't need reps or weight)
 - [~] Add progress history and analytics for students and professionals.
 - [ ] Add student intake information, including goals, experience, and injury history.
 - [~] Improve dashboards with complete role-specific actions and operational metrics.
+- [ ] List student's workout requests
+- [ ] Edit / Delete workout sessions
+- [ ] Edit workout register (Professionals)
 
 ## Administration and operations
 
-- [ ] Add student and professional registration and management workflows.
+- [X] Add student and professional registration and management workflows.
 - [ ] Add class scheduling, enrollment, and attendance workflows.
 - [ ] Add reports for memberships, payments, attendance, and business trends.
 - [ ] Plan and document production deployment, backups, monitoring, and recovery.
