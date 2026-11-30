@@ -19,6 +19,7 @@ The application renders role-specific dashboards from the authenticated user's r
 
 - Displays student counts by active, suspended, and cancelled status, professional count, and a chart of active students by account-creation date.
 - Links to professional verification and plan-feature management.
+- Includes a shortcut to assign active unassigned students to approved professionals.
 - Some visible actions and metrics are incomplete or prototype-level; validate them before using them for operational decisions.
 
 ## Design and implementation notes

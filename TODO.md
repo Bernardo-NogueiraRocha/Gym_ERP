@@ -42,6 +42,7 @@ Current backlog for Gym ERP. Items marked complete reflect functionality or infr
 ## Administration and operations
 
 - [X] Add student and professional registration and management workflows.
+- [x] Add an administrator workflow to assign active unassigned students to approved professionals.
 - [ ] Add class scheduling, enrollment, and attendance workflows.
 - [ ] Add reports for memberships, payments, attendance, and business trends.
 - [ ] Plan and document production deployment, backups, monitoring, and recovery.

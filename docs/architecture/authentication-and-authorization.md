@@ -27,7 +27,7 @@ The `user.role` enum currently contains `student`, `professional`, and `admin`. 
 ## Current implementation notes and gaps
 
 - `src/proxy.ts` checks for a session cookie on `/` only. A cookie check is not a substitute for validating a session and authorizing each server-side operation.
-- `createWorkoutAction` checks that the professional is approved and that the student exists. The assigned-student check is currently commented out, so do not claim that assignment authorization is enforced by this action yet.
+- `createWorkoutAction` checks that the professional is approved, that the student exists, and that the professional is assigned to the student. The authorization policy has unit tests; a PostgreSQL/Better Auth integration test is still needed.
 - The student dashboard and several operations perform resource checks server-side; continue auditing all protected routes and actions. See the security items in [`TODO.md`](../../TODO.md).
 - Account deletion and dependent-data cleanup are not documented as complete; see the backlog before describing the lifecycle as supported.
 

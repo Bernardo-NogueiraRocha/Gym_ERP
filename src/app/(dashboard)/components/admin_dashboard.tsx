@@ -87,6 +87,9 @@ export async function AdminDashboard({ userId }: { userId: string }) {
                 <Link href="/verify-professionals">
                     <Button variant="outline">Verify Professionals</Button>
                 </Link>
+                <Link href="/assign-students">
+                    <Button variant="outline">Assign Students</Button>
+                </Link>
             </div>
             <p>Total number of students: {totalStudents}</p>
             <p>Total number of active students: {activeStudents}</p>

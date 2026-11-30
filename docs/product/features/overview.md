@@ -26,7 +26,7 @@ This document describes the features currently implemented in Gym ERP. Planned a
 - Define exercise order.
 - Configure sets and repetitions.
 
-The create action checks that the professional is approved, but its assigned-student rejection is currently commented out. Assignment-specific authorization remains incomplete; see [Workout Management](workout-management.md).
+The create action checks professional approval and student assignment. The policy has unit tests; its database relationship check still needs integration coverage. See [Workout Management](workout-management.md).
 
 ### Request Workout (Students)
 - Submit workout requests.
@@ -67,6 +67,7 @@ Subscription creates a pending membership and payment schedule; no payment provi
 ### Professional Verification (Administrators)
 - View professional registration requests.
 - Approve professional registrations.
+- Assign active unassigned students to approved professionals.
 
 ---
 

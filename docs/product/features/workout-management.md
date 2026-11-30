@@ -2,13 +2,20 @@
 
 ## Status
 
-Partially implemented. Students can submit requests, approved professionals can register workouts, and students can execute assigned workouts. Editing, request lifecycle, and assignment authorization need further completion and review.
+Partially implemented. Administrators can assign active unassigned students to approved professionals. Students can submit requests, approved professionals can register workouts for assigned students, and students can execute assigned workouts. Reassignment, unassignment, and the request lifecycle need further completion; broader authorization integration testing remains.
 
 ## Actors
 
 - **Student:** submits one open workout request at a time, views assigned workouts, and performs workout sessions.
 - **Professional:** after administrator approval, creates workouts for students using exercises, sets, repetitions, and rest intervals.
 - **Administrator:** approves professional registrations.
+- **Administrator:** assigns active, unassigned students to approved professionals.
+
+## Student assignment
+
+Administrators can use `/assign-students` to view active students without an assignment and approved professionals with their current student counts. Assignments are created by an administrator only. The server rechecks the administrator role, student status, professional approval, and existing assignment before inserting the relationship. A student row is locked during the operation so concurrent assignment requests for the same student are serialized.
+
+The current workflow assigns students but does not yet support changing or removing an assignment from the UI.
 
 ## Student workout request
 
@@ -18,7 +25,7 @@ A request can capture experience level, training priorities, focused muscles, an
 
 The current registration action requires an authenticated, approved professional; validates the student, title, date range, and exercise items; and saves the workout plus its items in a transaction. A workout item records exercise order, sets, repetitions, and rest duration.
 
-**Authorization caveat:** the action currently looks up the professional/student assignment, but the rejection for a missing assignment is commented out. Do not rely on or advertise the action as enforcing assigned-student-only creation until that check is restored and tested.
+The action rejects a workout request when the selected student is not assigned to the approved professional. The policy is covered by unit tests; the relationship lookup still needs database-backed integration coverage.
 
 ## Workout execution and history
 
@@ -32,7 +39,7 @@ Students can execute an assigned workout and save a session with completed-set d
 
 - Workout edit/delete and a complete assignment workflow.
 - Student-facing list and status lifecycle for workout requests.
-- Enforced professional-to-student authorization at the server boundary.
+- Database-backed integration tests for the professional/student authorization check and a broader audit of protected actions.
 - Cardio-specific exercise data that does not require repetitions or load.
 - More complete history and progress analytics.
 

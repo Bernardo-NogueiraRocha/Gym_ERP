@@ -3,6 +3,7 @@
 import { getDb } from "@/db";
 import { exercises, professionalStudents, professionals, students, workoutItems, workouts } from "@/db/schema";
 import { getSession } from "@/lib/auth-server";
+import { getWorkoutCreationAuthorizationError } from "@/lib/authorization/workouts";
 import { and, eq, inArray } from "drizzle-orm";
 
 type CreateWorkoutInput = {
@@ -15,7 +16,14 @@ type CreateWorkoutInput = {
 
 export async function createWorkoutAction(input: CreateWorkoutInput) {
     const session = await getSession();
-    if (!session) throw new Error("You must be logged in to register a workout.");
+    if (!session) {
+        const authorizationError = getWorkoutCreationAuthorizationError({
+            authenticated: false,
+            approvedProfessional: false,
+            assignedToStudent: null,
+        });
+        throw new Error(authorizationError ?? "Unauthorized.");
+    }
 
     const db = getDb();
     const [professional] = await db
@@ -24,7 +32,14 @@ export async function createWorkoutAction(input: CreateWorkoutInput) {
         .where(and(eq(professionals.userId, session.user.id), eq(professionals.approved, true)))
         .limit(1);
 
-    if (!professional) throw new Error("An approved professional account is required.");
+    if (!professional) {
+        const professionalAuthorizationError = getWorkoutCreationAuthorizationError({
+            authenticated: true,
+            approvedProfessional: false,
+            assignedToStudent: null,
+        });
+        throw new Error(professionalAuthorizationError ?? "An approved professional account is required.");
+    }
 
     if (!input.studentId || !input.title.trim() || input.title.length > 50) {
         throw new Error("Provide a student and a workout title of up to 50 characters.");
@@ -56,7 +71,12 @@ export async function createWorkoutAction(input: CreateWorkoutInput) {
         ))
         .limit(1);
 
-    //if (!assignment) throw new Error("This student is not assigned to you.");
+    const assignmentAuthorizationError = getWorkoutCreationAuthorizationError({
+        authenticated: true,
+        approvedProfessional: true,
+        assignedToStudent: Boolean(assignment),
+    });
+    if (assignmentAuthorizationError) throw new Error(assignmentAuthorizationError);
 
     const exerciseIds = [...new Set(input.items.map((item) => item.exerciseId))];
 

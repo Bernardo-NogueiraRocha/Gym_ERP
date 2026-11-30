@@ -2,7 +2,7 @@
 
 ## Current test coverage
 
-The project uses Node's test runner through `tsx`. Unit tests currently cover date helpers and Zod validation schemas (including registration, student, and workout-request validation). Run them with:
+The project uses Node's test runner through `tsx`. Unit tests cover date helpers, Zod validation schemas (including registration, student, and workout-request validation), and the workout-creation authorization policy. The policy tests cover anonymous callers, users without an approved professional profile, unassigned students, and the allowed assigned-student case. Run them with:
 
 ```bash
 npm test
@@ -33,4 +33,4 @@ Changes involving PostgreSQL should also be exercised against a local developmen
 
 ## Known gaps
 
-Integration tests for database constraints and cleanup, component tests, and end-to-end tests are not yet established. The current test suite does not imply production readiness. See [TODO.md](../../TODO.md#quality-and-security) for tracked testing and security work.
+The authorization tests exercise the policy used by workout creation, but do not yet connect to PostgreSQL or create a real Better Auth session. Integration tests for database constraints and cleanup, component tests, and end-to-end tests are not yet established. The current test suite does not imply production readiness. See [TODO.md](../../TODO.md#quality-and-security) for tracked testing and security work.
