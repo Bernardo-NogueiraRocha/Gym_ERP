@@ -13,8 +13,8 @@
     "db:seed": "tsx src/db/seed.ts",
     "db:init": "tsx src/db/init.ts",
     "db:check": "tsx src/db/test-conn.ts",
-    "test": "tsx --test \"src/**/*.test.ts\"",
-    "test:integration": "tsx --test \"src/**/*.test.ts\"",
+    "test": "tsx --test --test-concurrency=1 \"src/**/*.test.ts\"",
+    "test:integration": "tsx --test --test-concurrency=1 \"src/**/*.test.ts\"",
     "test:db:setup": "tsx src/db/setup-test-db.ts"
   },
   "dependencies": {

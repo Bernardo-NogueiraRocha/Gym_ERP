@@ -106,7 +106,7 @@ export async function getWorkoutSessions(studentId: string) {
         .leftJoin(workoutSessionSets, eq(workoutSessionSets.sessionId, workoutSessions.id))
         .leftJoin(exercises, eq(exercises.id, workoutSessionSets.exerciseId))
         .where(eq(workoutSessions.studentId, studentId))
-        .orderBy(asc(workoutSessions.startedAt));
+        .orderBy(asc(workoutSessions.startedAt), asc(workoutSessionSets.setNumber));
 
     const sessions = new Map<string, {
         id: string; workoutTitle: string; startedAt: Date; completedAt: Date | null; status: string;

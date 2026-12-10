@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import postgres from 'postgres';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import dotenv from 'dotenv';
@@ -8,16 +9,19 @@ import * as schema from '@/db/schema';
 // `.env.local` may provide TEST_DATABASE_URL so `npm test` picks it up.
 dotenv.config({ path: '.env.local' });
 
-/**
- * Helpers for integration tests that run against a disposable PostgreSQL
- * database. Tests never read `DATABASE_URL`: they run only when
- * `TEST_DATABASE_URL` is set, so `npm test` stays hermetic.
- *
- * Setup: `npm run test:db:setup` creates the database and pushes the Drizzle
- * schema. See docs/development/testing.md.
- */
-
 export const TEST_DATABASE_URL = process.env.TEST_DATABASE_URL;
+
+/**
+ * Integration tests redirect the app's `getDb()` to the disposable test
+ * database in-process: `src/db/index.ts` reads DATABASE_URL lazily, so this
+ * must run before any module that touches `@/db` is called. Keep `@/testing/db`
+ * as the first import in integration test files.
+ */
+const originalDatabaseUrl = process.env.DATABASE_URL;
+
+if (TEST_DATABASE_URL) {
+  process.env.DATABASE_URL = TEST_DATABASE_URL;
+}
 
 export const hasTestDatabase = Boolean(TEST_DATABASE_URL);
 
@@ -59,12 +63,10 @@ export function getTestDb() {
  * order and is fast enough to run before each integration test.
  */
 export async function truncateAllTables(): Promise<void> {
-  // Heuristic safety net: never wipe a database that is also the app's
-  // DATABASE_URL, in case someone points TEST_DATABASE_URL at it by mistake.
-  if (
-    process.env.DATABASE_URL &&
-    process.env.DATABASE_URL === TEST_DATABASE_URL
-  ) {
+  // Heuristic safety net: never wipe a database that is also the app's real
+  // DATABASE_URL (compared before the in-process test override above), in case
+  // someone points TEST_DATABASE_URL at the development or production database.
+  if (originalDatabaseUrl && originalDatabaseUrl === TEST_DATABASE_URL) {
     throw new Error(
       'Refusing to truncate: TEST_DATABASE_URL and DATABASE_URL are the same database.',
     );
@@ -91,3 +93,35 @@ export async function closeTestDatabase(): Promise<void> {
   await client?.end({ timeout: 5 });
   client = undefined;
 }
+
+/**
+ * Walks the error cause chain (drizzle wraps driver errors in
+ * `DrizzleQueryError`) and returns the first SQLSTATE-style code found.
+ */
+export function findPgErrorCode(error: unknown): string | undefined {
+  let current: unknown = error;
+  while (current instanceof Error) {
+    const code = (current as { code?: unknown }).code;
+    if (
+      typeof code === 'string' &&
+      /^[0-9A-Z]{5}$/.test(code)
+    ) {
+      return code;
+    }
+    current = (current as { cause?: unknown }).cause;
+  }
+
+  return undefined;
+}
+
+/** Asserts the promise rejects with the given Postgres error code. */
+export async function rejectsWithPgCode(
+  promise: Promise<unknown>,
+  expectedCode: string,
+): Promise<void> {
+  await assert.rejects(promise, (error: unknown) => {
+    assert.equal(findPgErrorCode(error), expectedCode);
+    return true;
+  });
+}
+
