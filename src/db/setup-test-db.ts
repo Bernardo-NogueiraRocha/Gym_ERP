@@ -64,7 +64,16 @@ function pushSchema(): number {
 
 async function main() {
   await createTestDatabase();
-  process.exit(pushSchema());
+  const exitCode = pushSchema();
+
+  if (exitCode === 0) {
+    console.log(`\nTest database ready: TEST_DATABASE_URL=${testUrl}`);
+    console.log(
+      'Copy the line above into .env.local so `npm test` runs the integration tests.',
+    );
+  }
+
+  process.exit(exitCode);
 }
 
 main().catch((error) => {
