@@ -51,7 +51,8 @@ Current backlog for Gym ERP. Items marked complete reflect functionality or infr
 ## Quality and security
 
 - [x] Add unit tests for date utilities and validation schemas.
-- [ ] Add integration tests for database constraints and deletion behavior.
+- [x] Add integration tests for database constraints and deletion behavior.
+- [~] Add authorization integration tests: workout creation is covered end to end through real data; other actions and pages still need the same treatment.
 - [ ] Add component tests for interactive UI and checkout states.
 - [ ] Add end-to-end tests for authentication, memberships, and workout flows.
 - [ ] Verify role-based access control on protected pages, queries, and server actions.

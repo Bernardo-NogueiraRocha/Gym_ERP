@@ -8,6 +8,8 @@ The project uses Node's test runner through `tsx`. Unit tests cover date helpers
 npm test
 ```
 
+Integration tests exercise the application against a real PostgreSQL database: schema constraints and cascades, the query layer (memberships, payments, students/workouts), workout-creation authorization resolved from real data, and the Better Auth flows (sign-up, sign-in, session validation). They use the same runner and colocated `*.test.ts` convention.
+
 Tests are colocated with the source as `*.test.ts`. Add focused tests beside a module when changing business rules or validation behavior.
 
 ## Integration tests
@@ -22,9 +24,19 @@ npm run test:db:setup   # creates the test database and pushes the Drizzle schem
 npm test                # runs unit + integration tests (integration skipped without TEST_DATABASE_URL)
 ```
 
-Integration tests live in `src/testing/` helpers: `getTestDb()`, `getTestClient()`, and
-`truncateAllTables()` (run before each test to reset state). The test database is disposable:
-never point `TEST_DATABASE_URL` at a development or production database.
+Integration tests share helpers in `src/testing/`:
+
+- `src/testing/db.ts` — connection, `truncateAllTables()` (run in `beforeEach`), Postgres
+  error-code assertions, and the in-process `DATABASE_URL` redirect that points the app's
+  `getDb()` at the test database. Import it **first** in any integration test file.
+- `src/testing/fixtures.ts` — builders for users, students, professionals, plans,
+  memberships, assignments, workouts, items, exercises, and muscles.
+- `src/testing/env.ts` — backfills the server environment variables required to import
+  modules like `src/lib/auth.ts` with throwaway test values.
+
+The test database is disposable: never point `TEST_DATABASE_URL` at a development or
+production database. Test files must run with file-level concurrency of 1 (already set in
+the npm scripts) because they share one database.
 
 ## Before submitting a change
 
@@ -49,4 +61,4 @@ Changes involving PostgreSQL should also be exercised against a local developmen
 
 ## Known gaps
 
-The authorization tests exercise the policy used by workout creation, but do not yet connect to PostgreSQL or create a real Better Auth session. Component tests and end-to-end tests are not yet established. Integration tests for the database (constraints, cascades, and the query layer) are being added; see [Integration tests](#integration-tests) above. The current test suite does not imply production readiness. See [TODO.md](../../TODO.md#quality-and-security) for tracked testing and security work.
+The authorization policy, database constraints and cascades, the query layer, workout-creation authorization against real data, and Better Auth sign-up/sign-in/session flows are now covered by integration tests. Not yet established: component tests, HTTP-level and end-to-end browser tests, and full Server Action invocation (actions need the Next request context; the covered authorization and query layers are where those decisions live). The current test suite does not imply production readiness. See [TODO.md](../../TODO.md#quality-and-security) for tracked testing and security work.
