@@ -10,6 +10,22 @@ npm test
 
 Tests are colocated with the source as `*.test.ts`. Add focused tests beside a module when changing business rules or validation behavior.
 
+## Integration tests
+
+Integration tests run against a disposable PostgreSQL database named by `TEST_DATABASE_URL`
+(see `.env.example`). They are colocated with the source like the unit tests and use the
+same runner, but they are skipped automatically whenever `TEST_DATABASE_URL` is unset, so
+`npm test` never requires a database.
+
+```bash
+npm run test:db:setup   # creates the test database and pushes the Drizzle schema
+npm test                # runs unit + integration tests (integration skipped without TEST_DATABASE_URL)
+```
+
+Integration tests live in `src/testing/` helpers: `getTestDb()`, `getTestClient()`, and
+`truncateAllTables()` (run before each test to reset state). The test database is disposable:
+never point `TEST_DATABASE_URL` at a development or production database.
+
 ## Before submitting a change
 
 Run the checks relevant to the change; for a general change, run:
@@ -33,4 +49,4 @@ Changes involving PostgreSQL should also be exercised against a local developmen
 
 ## Known gaps
 
-The authorization tests exercise the policy used by workout creation, but do not yet connect to PostgreSQL or create a real Better Auth session. Integration tests for database constraints and cleanup, component tests, and end-to-end tests are not yet established. The current test suite does not imply production readiness. See [TODO.md](../../TODO.md#quality-and-security) for tracked testing and security work.
+The authorization tests exercise the policy used by workout creation, but do not yet connect to PostgreSQL or create a real Better Auth session. Component tests and end-to-end tests are not yet established. Integration tests for the database (constraints, cascades, and the query layer) are being added; see [Integration tests](#integration-tests) above. The current test suite does not imply production readiness. See [TODO.md](../../TODO.md#quality-and-security) for tracked testing and security work.
