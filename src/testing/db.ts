@@ -88,8 +88,20 @@ export async function truncateAllTables(): Promise<void> {
   await sql.unsafe(`TRUNCATE ${tableList} CASCADE`);
 }
 
-/** Closes the shared client so the test process can exit. */
+/**
+ * Closes every open postgres client (the test helper's and the app's cached
+ * `getDb()` client) so the test process can exit immediately instead of
+ * waiting for the app client's 20s `idle_timeout`.
+ */
 export async function closeTestDatabase(): Promise<void> {
+  const appClient = (
+    globalThis as { db?: { $client?: postgres.Sql } }
+  ).db?.$client;
+  if (appClient) {
+    await appClient.end({ timeout: 5 });
+  }
+  (globalThis as { db?: unknown }).db = undefined;
+
   await client?.end({ timeout: 5 });
   client = undefined;
 }
