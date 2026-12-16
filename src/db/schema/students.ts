@@ -1,5 +1,5 @@
 import {
-  pgTable, uuid, text, timestamp, varchar
+  pgTable, uuid, text, timestamp, varchar, index
 } from 'drizzle-orm/pg-core';
 import { studentStatusEnum } from './enums';
 import { user } from './auth';
@@ -13,4 +13,6 @@ export const students = pgTable('students', {
   phone: varchar('phone', { length: 20 }),
   status: studentStatusEnum('status').default('active').notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
-});
+}, (table) => [
+  index('students_status_idx').on(table.status),
+]);

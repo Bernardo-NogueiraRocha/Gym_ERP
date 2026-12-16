@@ -7,9 +7,11 @@ import { PlanCards } from "@/components/plans/plan-cards";
 export const dynamic = "force-dynamic";
 
 export default async function PlansPage() {
-    const { plans, features, includedFeatureIdsByPlan } = await getPlansWithFeatures();
-
-    const session = await auth.api.getSession({ headers: await headers() });
+    const requestHeaders = await headers();
+    const [{ plans, features, includedFeatureIdsByPlan }, session] = await Promise.all([
+        getPlansWithFeatures(),
+        auth.api.getSession({ headers: requestHeaders }),
+    ]);
 
     const userId = session?.user?.id ?? null;
 

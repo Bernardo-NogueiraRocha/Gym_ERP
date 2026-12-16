@@ -12,6 +12,44 @@ export async function getAllExercises() {
         .orderBy(asc(exercises.name));
 }
 
+export async function getExercisesWithMuscles() {
+    const rows = await getDb()
+        .select({
+            id: exercises.id,
+            name: exercises.name,
+            muscleName: muscles.name,
+            stimulusStrength: exerciseMuscles.stimulusStrength,
+        })
+        .from(exercises)
+        .leftJoin(exerciseMuscles, eq(exerciseMuscles.exerciseId, exercises.id))
+        .leftJoin(muscles, eq(muscles.id, exerciseMuscles.muscleId))
+        .orderBy(asc(exercises.name));
+
+    type ExerciseWithMuscles = {
+        id: string;
+        name: string;
+        muscles: { name: string; stimulusStrength: number }[];
+    };
+
+    const exercisesById = new Map<string, ExerciseWithMuscles>();
+
+    for (const row of rows) {
+        let exercise = exercisesById.get(row.id);
+        if (!exercise) {
+            exercise = { id: row.id, name: row.name, muscles: [] };
+            exercisesById.set(row.id, exercise);
+        }
+        if (row.muscleName !== null && row.stimulusStrength !== null) {
+            exercise.muscles.push({
+                name: row.muscleName,
+                stimulusStrength: row.stimulusStrength,
+            });
+        }
+    }
+
+    return [...exercisesById.values()];
+}
+
 export async function getExercisesWorkoutItems(workoutId: string) {
     return await getDb()
         .select({

@@ -1,5 +1,5 @@
 import { 
-  pgTable, uuid, timestamp} from 'drizzle-orm/pg-core';
+  pgTable, uuid, timestamp, index} from 'drizzle-orm/pg-core';
 import { classSchedules } from './classSchedules';
 import { students } from './students';
 
@@ -12,4 +12,7 @@ export const classAttendances = pgTable('class_attendances', {
     () => students.id, { onDelete: 'cascade' }
   ).notNull(),
   attendedAt: timestamp('attended_at').defaultNow().notNull(),
-});
+}, (table) => [
+  index('class_attendances_schedule_id_idx').on(table.scheduleId),
+  index('class_attendances_student_id_idx').on(table.studentId),
+]);

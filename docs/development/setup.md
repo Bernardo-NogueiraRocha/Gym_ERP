@@ -28,7 +28,7 @@ For the local database service defined in Docker Compose:
 docker compose up -d postgres
 ```
 
-The Compose service uses a local development database and persists data in the `postgres_data` volume. Do not reuse its development credentials in a public deployment.
+The Compose service uses a local development database and persists data in the `postgres_data` volume. Do not reuse its development credentials in a public deployment. Prefer this local database during development; connecting local dev to a remote Supabase database adds network round-trip latency to every query (see [Database performance](../performance.md)).
 
 ## 4. Apply the database schema and reference data
 
@@ -61,6 +61,8 @@ Open [http://localhost:3000](http://localhost:3000). To run the full containeriz
 | `npm run db:studio` | Open Drizzle Studio |
 | `npm run db:init` | Insert missing reference data |
 | `npm run db:seed` | Destructive development seed; use only on a disposable database |
+| `npm run db:perf:setup` | Create/refresh a disposable local synthetic database for performance testing |
+| `npm run db:perf` | Read-only database performance benchmark (see [Database performance](../performance.md)) |
 
 ## Troubleshooting
 

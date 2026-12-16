@@ -15,7 +15,9 @@
     "db:check": "tsx src/db/test-conn.ts",
     "test": "tsx --test --test-concurrency=1 \"src/**/*.test.ts\"",
     "test:integration": "tsx --test --test-concurrency=1 \"src/**/*.test.ts\"",
-    "test:db:setup": "tsx src/db/setup-test-db.ts"
+    "test:db:setup": "tsx src/db/setup-test-db.ts",
+    "db:perf": "tsx scripts/db-perf.ts",
+    "db:perf:setup": "tsx scripts/db-perf-seed.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -28,11 +30,11 @@
     "drizzle-orm": "^0.45.2",
     "drizzle-zod": "^0.8.3",
     "lucide-react": "^1.45.0",
-    "next": "16.3.4",
+    "next": "^16.5.1",
     "postgres": "^3.4.9",
-    "react": "19.2.8",
+    "react": "^19.3.1",
     "react-day-picker": "^10.0.2",
-    "react-dom": "19.2.8",
+    "react-dom": "^19.3.1",
     "recharts": "^3.8.0",
     "resend": "^6.32.1",
     "shadcn": "^4.21.0",
@@ -46,7 +48,7 @@
     "@types/react-dom": "^19",
     "drizzle-kit": "^0.31.10",
     "eslint": "^9",
-    "eslint-config-next": "16.3.4",
+    "eslint-config-next": "^16.5.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.13",
     "typescript": "^5"

@@ -1,24 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { getDb } from "@/db";
-import { user, professionals, students, professionalStudents } from '@/db/schema';
+import { user, students, professionalStudents } from '@/db/schema';
 import { eq } from "drizzle-orm";
 import Link from 'next/link'
 
-async function getProfessionalData(userId: string) {
-    const [professionalData] = await getDb()
-        .select({
-            name: user.name,
-            email: user.email,
-            professionalId: professionals.id,
-            approved: professionals.approved,
-        })
-        .from(professionals)
-        .innerJoin(user, eq(user.id, professionals.userId))
-        .where(eq(professionals.userId, userId))
-        .limit(1);
-
-    return professionalData ?? null;
-}
+type ProfessionalProfile = {
+    id: string;
+    name: string;
+    email: string;
+    approved: boolean;
+};
 
 async function getAssignedStudents(professionalId: string) {
     return await getDb()
@@ -59,18 +50,8 @@ function StudentList({ students }: { students: Awaited<ReturnType<typeof getAssi
     );
 }
 
-export async function ProfessionalDashboard({ userId }: { userId: string }) {
-    const professionalData = await getProfessionalData(userId);
-
-    if (!professionalData) {
-        return (
-            <div className="p-6 text-destructive">
-                Professional profile not found.
-            </div>
-        );
-    }
-
-    if (!professionalData.approved) {
+export async function ProfessionalDashboard({ professional }: { professional: ProfessionalProfile }) {
+    if (!professional.approved) {
         return (
             <div className="mx-auto mt-10 max-w-md rounded-xl border border-warning/50 bg-warning/10 p-8 text-center">
                 <h2 className="text-lg font-semibold text-foreground">
@@ -84,13 +65,13 @@ export async function ProfessionalDashboard({ userId }: { userId: string }) {
         );
     }
 
-    const assignedStudents = await getAssignedStudents(professionalData.professionalId);
+    const assignedStudents = await getAssignedStudents(professional.id);
 
     return (
         <div className="space-y-6 p-6">
             <header>
                 <h1 className="text-2xl font-bold tracking-tight text-foreground">
-                    Hello Professional {professionalData.name}!
+                    Hello Professional {professional.name}!
                 </h1>
                 <p className="text-sm text-muted-foreground">
                     Here is your active student roster.

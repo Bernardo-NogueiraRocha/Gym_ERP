@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, uuid, pgEnum, boolean } from 'drizzle-orm/pg-core';
+import { pgTable, text, timestamp, uuid, pgEnum, boolean, index } from 'drizzle-orm/pg-core';
 import { students } from './students';
 
 export const experienceLevelEnum = pgEnum('experience_level', [
@@ -18,4 +18,7 @@ export const workoutRequests = pgTable('workout_requests', {
   injuryDetails: text('injury_details'), // Nullable, filled only if hasInjuries is true
   solved: boolean('solved').default(false),
   createdAt: timestamp('created_at').defaultNow().notNull(),
-});
+}, (table) => [
+  index('workout_requests_student_solved_idx').on(table.studentId, table.solved),
+  index('workout_requests_created_at_idx').on(table.createdAt),
+]);

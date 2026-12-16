@@ -1,4 +1,4 @@
-import { pgTable, text, uuid, real, primaryKey } from "drizzle-orm/pg-core";
+import { pgTable, text, uuid, real, primaryKey, index } from "drizzle-orm/pg-core";
 import { exercises } from ".";
 
 // Muscles Table
@@ -24,4 +24,5 @@ export const exerciseMuscles = pgTable("exercise_muscles", {
         primaryKey({
             columns: [table.exerciseId, table.muscleId],
         }),
+        index("exercise_muscles_muscle_id_idx").on(table.muscleId),
     ],);

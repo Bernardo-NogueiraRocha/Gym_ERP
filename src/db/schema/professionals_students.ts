@@ -3,6 +3,7 @@ import {
     uuid,
     timestamp,
     primaryKey,
+    index,
 } from 'drizzle-orm/pg-core';
 
 import { professionals } from './professionals';
@@ -27,5 +28,7 @@ export const professionalStudents = pgTable('professional_students',{
         primaryKey({
             columns: [table.professionalId, table.studentId],
         }),
+        // Reverse lookup: students without a professional / per-student checks.
+        index('professional_students_student_idx').on(table.studentId, table.professionalId),
     ],
 );

@@ -4,6 +4,21 @@ Notable changes to Gym ERP are documented here. This file follows [Keep a Change
 
 ## [Unreleased]
 
+### Added
+
+- Read-only database performance benchmark (`npm run db:perf`) and disposable
+  synthetic dataset setup (`npm run db:perf:setup`), documented in
+  `docs/performance.md`.
+
+### Changed
+
+- Added indexes for hot query paths and foreign keys across the Drizzle schema.
+- Consolidated dashboard, workout, and membership queries to reduce database
+  round-trips; bounded dashboard workout history to the latest 100 sessions.
+- Database client now auto-selects prepared statements by pooler port and uses
+  an env-configurable pool (`DB_POOL_MAX`), defaulting to 2 on Vercel and 4 locally.
+- Aligned Vercel function region (`vercel.json`) with the Supabase database region.
+
 ## [0.1.14] - 2026-11-24
 
 ### Added

@@ -309,6 +309,29 @@ Enums are declared in PostgreSQL and reused by the table columns shown above.
   `now()`; Better Auth tables receive their timestamps from the auth library.
   `plans.updated_at` refreshes on update via Drizzle's `$onUpdate`.
 
+## Indexes
+
+Besides primary/unique keys and the `memberships_one_live_per_student` partial
+unique index, the schema declares indexes for query paths and cascading foreign
+keys:
+
+- `session(user_id)`, `account(user_id)`, `verification(identifier)`.
+- `memberships(student_id, start_date)`, `payments(membership_id, due_date)`.
+- `workouts(student_id, start_date)`, `workout_items(workout_id, position)`,
+  `workout_items(exercise_id)`.
+- `workout_sessions(student_id, started_at)`, `workout_sessions(workout_id)`,
+  `workout_session_sets(session_id, set_number)`,
+  `workout_session_sets(exercise_id)`.
+- `workout_requests(student_id, solved)`, `workout_requests(created_at)`.
+- `professional_students(student_id, professional_id)`,
+  `exercise_muscles(muscle_id)`, `plan_features(feature_id)`.
+- `class_schedules(class_id)`, `class_schedules(professional_id)`,
+  `class_attendances(schedule_id)`, `class_attendances(student_id)`.
+- `students(status)`, `professionals(approved)`.
+
+`npm run db:perf` audits these indexes against a target database and prints any
+missing DDL; see [Database performance](performance.md).
+
 ## Notes
 
 - `expense_bills` is currently standalone: it has no foreign key to an admin or

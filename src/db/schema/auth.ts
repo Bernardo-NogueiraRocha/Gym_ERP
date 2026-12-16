@@ -1,6 +1,6 @@
 // Better Auth schemas
 import { 
-  pgTable, text, timestamp, boolean 
+  pgTable, text, timestamp, boolean, index
 } from 'drizzle-orm/pg-core';
 import {userRole} from './enums';
 
@@ -26,7 +26,9 @@ export const session = pgTable('session', {
   userId: text('user_id')
     .notNull()
     .references(() => user.id, { onDelete: 'cascade' }),
-});
+}, (table) => [
+  index('session_user_id_idx').on(table.userId),
+]);
 
 export const account = pgTable('account', {
   id: text('id').primaryKey(),
@@ -44,7 +46,9 @@ export const account = pgTable('account', {
   password: text('password'),
   createdAt: timestamp('created_at').notNull(),
   updatedAt: timestamp('updated_at').notNull(),
-});
+}, (table) => [
+  index('account_user_id_idx').on(table.userId),
+]);
 
 export const verification = pgTable('verification', {
   id: text('id').primaryKey(),
@@ -53,4 +57,6 @@ export const verification = pgTable('verification', {
   expiresAt: timestamp('expires_at').notNull(),
   createdAt: timestamp('created_at'),
   updatedAt: timestamp('updated_at'),
-}); 
+}, (table) => [
+  index('verification_identifier_idx').on(table.identifier),
+]); 

@@ -41,20 +41,14 @@ export default async function DashboardPage() {
   if (userData.role === "student") {
     const studentData = await getStudentData(session.user.id);
     if (!studentData) redirect("/complete-registration");
+    return <StudentDashboard studentId={studentData.studentId} />;
   }
 
   if (userData.role === "professional") {
     const professionalData = await getProfessionalProfile(session.user.id);
     if (!professionalData) redirect("/complete-registration");
+    return <ProfessionalDashboard professional={professionalData} />;
   }
 
-  switch (userData.role) {
-    case "admin":
-      return <AdminDashboard userId={session.user.id} />;
-    case "professional":
-      return <ProfessionalDashboard userId={session.user.id} />;
-    case "student":
-    default:
-      return <StudentDashboard userId={session.user.id} />;
-  }
+  return <AdminDashboard userName={userData.name} />;
 }

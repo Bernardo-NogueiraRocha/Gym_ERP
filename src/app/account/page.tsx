@@ -49,6 +49,8 @@ export default async function AccountPage({
     redirect("/sign-in");
   }
 
+  const linkedProvidersPromise = getLinkedAccountProviders(session.user.id);
+
   if (userData.role === "student") {
     const studentData = await getStudentData(session.user.id);
     if (!studentData) redirect("/complete-registration");
@@ -59,7 +61,7 @@ export default async function AccountPage({
     if (!professionalData) redirect("/complete-registration");
   }
 
-  const linkedProviders = await getLinkedAccountProviders(session.user.id);
+  const linkedProviders = await linkedProvidersPromise;
   const googleEnabled = Boolean(getOptionalGoogleEnv());
 
   let accountContent;

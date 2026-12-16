@@ -1,4 +1,4 @@
-import { pgTable, uuid, varchar, text, boolean, primaryKey } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, varchar, text, boolean, primaryKey, index } from 'drizzle-orm/pg-core';
 import { plans } from './plans';
 
 export const features = pgTable('features', {
@@ -22,5 +22,6 @@ export const planFeatures = pgTable('plan_features', {
         primaryKey({
             columns: [table.planId, table.featureId],
         }),
+        index('plan_features_feature_id_idx').on(table.featureId),
     ]
 );

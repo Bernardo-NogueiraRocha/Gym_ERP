@@ -1,5 +1,5 @@
 import {
-  pgTable, uuid, text, numeric, date, uniqueIndex
+  pgTable, uuid, text, numeric, date, uniqueIndex, index
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import { students } from './students';
@@ -23,4 +23,6 @@ export const memberships = pgTable('memberships', {
     uniqueIndex('memberships_one_live_per_student')
       .on(table.studentId)
       .where(sql`${table.status} in ('pending', 'active')`),
+    // Latest-membership fallback and per-student history reads.
+    index('memberships_student_start_date_idx').on(table.studentId, table.startDate),
   ]);

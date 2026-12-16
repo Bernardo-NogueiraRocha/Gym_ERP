@@ -13,12 +13,40 @@ function getDatabaseUrl() {
   return url;
 }
 
+function getPoolMax(): number {
+  const configured = Number(process.env.DB_POOL_MAX);
+  if (Number.isInteger(configured) && configured > 0) {
+    return Math.min(configured, 20);
+  }
+
+  // Keep Vercel's pool tiny so concurrent instances cannot exhaust Supabase's
+  // pooler, but use at least 2: with max:1, postgres.js can pipeline queued
+  // queries on one connection, which stalls against a transaction pooler when
+  // Promise.all() or concurrent requests overlap. Long-lived local processes
+  // can safely use a slightly larger pool for parallel page queries.
+  return process.env.VERCEL ? 2 : 4;
+}
+
+function shouldPrepareStatements(url: string): boolean {
+  const configured = process.env.DB_PREPARE;
+  if (configured === 'true') return true;
+  if (configured === 'false') return false;
+
+  try {
+    // Supabase's transaction pooler (port 6543) does not support prepared
+    // statements; direct and session-pooler connections (5432 / local Postgres)
+    // do.
+    return new URL(url).port !== '6543';
+  } catch {
+    return false;
+  }
+}
+
 function createDatabase() {
-  // `prepare: false` and `max: 1` keep the client compatible with Supabase's
-  // transaction pooler (port 6543) and with serverless function instances.
-  const client = postgres(getDatabaseUrl(), {
-    prepare: false,
-    max: 1,
+  const url = getDatabaseUrl();
+  const client = postgres(url, {
+    prepare: shouldPrepareStatements(url),
+    max: getPoolMax(),
     idle_timeout: 20,
     connect_timeout: 10,
   });

@@ -96,7 +96,9 @@ This starts PostgreSQL and the containerized application on port 3000. To stop t
 | `npm run db:studio` | Open Drizzle Studio |
 | `npm run db:init` | Insert missing reference data (non-destructive; safe in production) |
 | `npm run db:seed` | **Destructive** development seed; requires `ALLOW_DESTRUCTIVE_SEED=1` and refuses to run in production |
-| `npm test` | Run unit tests for date helpers and validation schemas |
+| `npm run db:perf:setup` | Create/refresh a disposable local synthetic dataset for benchmarking |
+| `npm run db:perf` | Read-only database performance benchmark (see [docs/performance.md](docs/performance.md)) |
+| `npm test` | Run unit and integration tests |
 
 ## Roles
 

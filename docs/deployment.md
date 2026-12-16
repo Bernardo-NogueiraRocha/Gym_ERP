@@ -19,6 +19,13 @@ Preview) in the Vercel project settings.
 | `GOOGLE_CLIENT_ID` | No | Google OAuth client ID. Required together with the secret to enable Google sign-up and login. |
 | `GOOGLE_CLIENT_SECRET` | No | Google OAuth client secret. Required together with the client ID. |
 | `SEED_DEFAULT_PASSWORD` | No | Password for development seed accounts. Never set it in production. |
+| `DB_POOL_MAX` | No | Connection pool size per server instance. Defaults to `2` on Vercel and `4` locally. Keep it at least `2` with Supabase's transaction pooler and avoid large serverless values. |
+| `DB_PREPARE` | No | Force prepared statements (`true`/`false`). By default disabled on port `6543` (transaction pooler) and enabled otherwise. |
+
+Function regions are configured in `vercel.json`. The current value (`pdx1`,
+US West) should match the Supabase database region (`us-west-2`). If you
+migrate the Supabase project to another region, update `vercel.json` and all
+`DATABASE_URL` values together; see [Database performance](performance.md).
 
 The application validates these lazily: a missing variable produces a clear
 error the first time the related feature is used, instead of a silent failure.
@@ -41,6 +48,11 @@ Consequences:
 npm run db:generate   # optional, if you keep migration files
 npm run db:push       # applies src/db/schema to the configured database
 ```
+
+The schema includes indexes for foreign keys, filters, and sort columns used by
+the application queries. Applying the schema to an existing database adds
+those indexes; the benchmark in [Database performance](performance.md) prints
+the exact `CREATE INDEX` DDL and audits coverage.
 
 The `memberships` table has a partial unique index
 (`memberships_one_live_per_student`) enforcing at most one `pending` or

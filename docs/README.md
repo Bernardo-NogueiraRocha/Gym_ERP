@@ -10,6 +10,7 @@ This directory contains product, architecture, development, and interface docume
 - [Architecture overview](architecture/overview.md) — application and service boundaries.
 - [Deployment](deployment.md) — current hosted deployment plan and operational checks.
 - [Database model](Database_model.md) — current tables, relationships, and integrity rules.
+- [Database performance](performance.md) — benchmark, indexes, and local/Vercel/Supabase tuning.
 
 ## Documentation map
 
@@ -25,6 +26,7 @@ This directory contains product, architecture, development, and interface docume
 - [`architecture/`](architecture/) documents the code architecture, authorization model, and decisions.
 - [`Database_model.md`](Database_model.md) is the canonical detailed schema reference. [`architecture/data-model.md`](architecture/data-model.md) links to it.
 - [`deployment.md`](deployment.md) is the current hosted deployment guide. Local Docker Compose is documented in the root [README](../README.md).
+- [`performance.md`](performance.md) documents the read-only database benchmark and performance tuning guidance.
 
 ### Development and interface
 

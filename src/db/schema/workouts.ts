@@ -1,5 +1,5 @@
 import { 
-  pgTable, uuid, varchar, date} from 'drizzle-orm/pg-core';
+  pgTable, uuid, varchar, date, index} from 'drizzle-orm/pg-core';
 import { students } from './students';
 import { professionals } from './professionals';
 
@@ -14,4 +14,6 @@ export const workouts = pgTable('workouts', {
   title: varchar('title', { length: 50 }).notNull(),
   startDate: date('start_date').notNull(),
   endDate: date('end_date'),
-});
+}, (table) => [
+  index('workouts_student_start_date_idx').on(table.studentId, table.startDate),
+]);

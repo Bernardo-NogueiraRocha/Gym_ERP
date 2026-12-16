@@ -1,5 +1,5 @@
 import { 
-  pgTable, uuid, integer} from 'drizzle-orm/pg-core';
+  pgTable, uuid, integer, index} from 'drizzle-orm/pg-core';
 import { workouts } from './workouts';
 import { exercises } from './exercises';
 
@@ -15,4 +15,7 @@ export const workoutItems = pgTable('workout_items', {
   sets: integer('sets').notNull(),
   reps: integer('reps').notNull(),
   restSeconds: integer('rest_seconds').default(30).notNull(),
-});
+}, (table) => [
+  index('workout_items_workout_position_idx').on(table.workoutId, table.position),
+  index('workout_items_exercise_id_idx').on(table.exerciseId),
+]);
