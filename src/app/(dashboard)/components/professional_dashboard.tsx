@@ -87,9 +87,12 @@ export async function ProfessionalDashboard({ professional }: { professional: Pr
             </section>
             <section>
                 <h2 className="text-lg font-semibold text-foreground">Would You like to register a workout?</h2>
-                <Link href='/register-workout'>
-                    <Button>Register Workout</Button>
-                </Link>
+                <Button
+                    nativeButton={false}
+                    render={<Link href='/register-workout' prefetch={false} />}
+                >
+                    Register Workout
+                </Button>
             </section>
         </div>
     );

@@ -38,10 +38,12 @@ export function PlanButton({
     }
 
     return (
-        <Button className="mt-4 w-3/4 mb-5">
-            <Link href={`/plans/${planId}/checkout`}>
-                Select Plan
-            </Link>
+        <Button
+            nativeButton={false}
+            render={<Link href={`/plans/${planId}/checkout`} />}
+            className="mt-4 w-3/4 mb-5"
+        >
+            Select Plan
         </Button>
     );
 }

@@ -70,7 +70,6 @@ export function CompleteRegistrationForm({
       }
 
       router.replace(result.role === 'student' ? '/plans' : '/');
-      router.refresh();
     } catch {
       setError('An unexpected error occurred. Please try again.');
     } finally {
@@ -271,7 +270,7 @@ export function CompleteRegistrationForm({
 
       <div className="border-t border-border pt-2 text-center text-xs text-muted-foreground">
         Wrong account?{' '}
-        <Link href="/sign-out" className="text-primary hover:underline">
+        <Link href="/sign-out" prefetch={false} className="text-primary hover:underline">
           Sign out
         </Link>
       </div>

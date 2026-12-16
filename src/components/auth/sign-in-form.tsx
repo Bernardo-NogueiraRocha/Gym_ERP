@@ -35,7 +35,6 @@ export function SignInForm({ googleEnabled, initialError = null }: SignInFormPro
       {
         onSuccess: () => {
           router.push('/');
-          router.refresh();
         },
         onError: (ctx) => {
           setError(ctx.error.message || 'Invalid email or password.');

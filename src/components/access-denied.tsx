@@ -10,11 +10,19 @@ export function AccessDenied({ message }: { message: string }) {
                     {message}
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
-                    <Button variant="default">
-                        <Link href="/sign-in">Sign in</Link>
+                    <Button
+                        nativeButton={false}
+                        render={<Link href="/sign-in" />}
+                        variant="default"
+                    >
+                        Sign in
                     </Button>
-                    <Button variant="outline">
-                        <Link href="/sign-up">Sign up</Link>
+                    <Button
+                        nativeButton={false}
+                        render={<Link href="/sign-up" />}
+                        variant="outline"
+                    >
+                        Sign up
                     </Button>
                 </div>
             </div>

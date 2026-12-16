@@ -145,6 +145,21 @@ Do not add self-service administrator registration.
 - [ ] `curl https://<deployment>/api/students` returns `404` (the route was removed).
 - [ ] Check that no request/console output contains passwords, tokens, CPF, or phone numbers.
 
+## Troubleshooting Vercel traffic
+
+- `304` responses are normal conditional-cache revalidations, not errors. They
+  often come from `<Link>` prefetch requests. The navbar and auth-sensitive
+  links (`/`, `/plans`, `/account`, `/sign-out`) opt out of prefetching so
+  visiting one page does not trigger background renders, database queries, or
+  redirects for those routes.
+- If `/plans` returns `500`, verify `DATABASE_URL` reaches the production
+  database, the schema is pushed (`npm run db:push`), and reference data exists
+  (`npm run db:init`). The page itself tolerates transient session/membership
+  lookup failures and still renders the public catalog.
+- If `/sign-out` appears in logs without a user clicking it, it is usually a
+  stale deployment prefetching the link; the current code disables prefetching
+  for sign-out links.
+
 ## Logs and sensitive data
 
 - Never log parsed form data, sessions, or `error.message` from database

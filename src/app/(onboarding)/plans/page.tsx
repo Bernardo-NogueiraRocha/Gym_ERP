@@ -10,13 +10,15 @@ export default async function PlansPage() {
     const requestHeaders = await headers();
     const [{ plans, features, includedFeatureIdsByPlan }, session] = await Promise.all([
         getPlansWithFeatures(),
-        auth.api.getSession({ headers: requestHeaders }),
+        // The plans catalog is public. A transient session lookup failure must
+        // not turn the whole page into a 500 error.
+        auth.api.getSession({ headers: requestHeaders }).catch(() => null),
     ]);
 
     const userId = session?.user?.id ?? null;
 
     const membershipPlanId = userId
-        ? await getMembershipPlanId(userId)
+        ? await getMembershipPlanId(userId).catch(() => null)
         : null;
 
     return (

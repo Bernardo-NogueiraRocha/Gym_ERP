@@ -41,11 +41,15 @@ export function AccountInfo({ userData }: AccountProps) {
 
         {/* Actions */}
         <div className="flex justify-center border-t border-border pt-4">
-            <Link href='/sign-out'>
-                <Button variant="destructive" size="default" className='mb-2 w-full text-[16px] sm:w-auto'>
-                    Sign-out
-                </Button>
-            </Link>
+            <Button
+                nativeButton={false}
+                render={<Link href='/sign-out' prefetch={false} />}
+                variant="destructive"
+                size="default"
+                className='mb-2 w-full text-[16px] sm:w-auto'
+            >
+                Sign-out
+            </Button>
         </div>
     </div>
     )

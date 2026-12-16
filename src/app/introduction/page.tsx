@@ -277,7 +277,7 @@ export default function IntroductionPage() {
           <p>Tools to help your gym and its community thrive.</p>
           <nav aria-label="Footer navigation" className="flex gap-5">
             <Link className="hover:text-foreground" href="#features">Features</Link>
-            <Link className="hover:text-foreground" href="/plans">Plans</Link>
+            <Link className="hover:text-foreground" href="/plans" prefetch={false}>Plans</Link>
             <Link className="hover:text-foreground" href="/sign-in">Sign in</Link>
           </nav>
         </div>

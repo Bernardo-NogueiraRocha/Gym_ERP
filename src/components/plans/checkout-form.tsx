@@ -25,7 +25,6 @@ export function CheckoutForm({ planId }: CheckoutFormProps) {
         setErrorMessage(result.error ?? 'An unexpected error occurred.');
       } else {
         router.push('/account');
-        router.refresh();
       }
     });
   };

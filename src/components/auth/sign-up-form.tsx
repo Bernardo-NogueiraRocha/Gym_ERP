@@ -86,7 +86,6 @@ export function SignUpForm({ googleEnabled, initialError = null }: SignUpFormPro
         // Same destinations as completing a registration: students go pick a
         // plan, professionals land on their dashboard while awaiting approval.
         router.push(role === 'student' ? '/plans' : '/');
-        router.refresh();
       }
     } catch {
       // Never surface driver/config error messages to the browser.

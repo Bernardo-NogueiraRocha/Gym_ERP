@@ -5,7 +5,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 export function Navbar() {
   return (
     <nav className="flex items-center justify-between bg-primary font-bold text-primary-foreground">
-      <Link href="/" className="flex items-center gap-2 ml-3">
+      <Link href="/" prefetch={false} className="flex items-center gap-2 ml-3">
         <Image 
           src='/dumbbell.svg' 
           width={30} 
@@ -19,11 +19,11 @@ export function Navbar() {
         </span>
       </Link>
       <div className="me-4 flex items-center gap-5 p-3">
-        <Link href="/plans">
+        <Link href="/plans" prefetch={false}>
           Plans
         </Link>
 
-        <Link href="/account">
+        <Link href="/account" prefetch={false}>
           Account
         </Link>
         <ThemeToggle />

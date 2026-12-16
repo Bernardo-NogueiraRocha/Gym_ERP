@@ -19,7 +19,6 @@ export default function SignOutPage() {
       fetchOptions: {
         onSuccess: () => {
           router.push('/sign-in');
-          router.refresh();
         },
         onError: (ctx) => {
           setError(ctx.error.message || 'Failed to sign out. Please try again.');

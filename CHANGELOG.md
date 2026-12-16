@@ -10,6 +10,16 @@ Notable changes to Gym ERP are documented here. This file follows [Keep a Change
   synthetic dataset setup (`npm run db:perf:setup`), documented in
   `docs/performance.md`.
 
+### Fixed
+
+- Plans page no longer returns a 500 when the session or membership lookup
+  fails; the public plan catalog still renders.
+- Disabled background prefetching for dynamic/auth-sensitive links (including
+  `/sign-out`), preventing unexpected `/sign-out`, `/plans`, `/account`, and
+  redirect requests in production logs.
+- Removed `router.refresh()` races after sign-in, sign-up, sign-out, and
+  checkout navigation and fixed invalid nested `Link`/`Button` markup.
+
 ### Changed
 
 - Added indexes for hot query paths and foreign keys across the Drizzle schema.

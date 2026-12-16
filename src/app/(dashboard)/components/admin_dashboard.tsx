@@ -7,19 +7,21 @@ import { getAdminDashboardData } from '@/lib/queries/admin';
 export function ActionButtons() {
     return (
         <div className="grid grid-cols-2 gap-2">
-            {/* First Button */}
-            <Link href="/sign-up">
-                <Button variant="link">
-                    Register Student
-                </Button>
-            </Link>
+            <Button
+                nativeButton={false}
+                render={<Link href="/sign-up" />}
+                variant="link"
+            >
+                Register Student
+            </Button>
 
-            {/* Second Button */}
-            <Link href="/sign-up">
-                <Button variant="link">
-                    Register Professional
-                </Button>
-            </Link>
+            <Button
+                nativeButton={false}
+                render={<Link href="/sign-up" />}
+                variant="link"
+            >
+                Register Professional
+            </Button>
         </div>
     );
 }
@@ -46,15 +48,27 @@ export async function AdminDashboard({ userName }: { userName: string }) {
             </Card>
             <h1>Hello, {userName}</h1>
             <div className="my-4 flex flex-wrap gap-3">
-                <Link href="/register-features">
-                    <Button variant="outline">Manage Plan Features</Button>
-                </Link>
-                <Link href="/verify-professionals">
-                    <Button variant="outline">Verify Professionals</Button>
-                </Link>
-                <Link href="/assign-students">
-                    <Button variant="outline">Assign Students</Button>
-                </Link>
+                <Button
+                    nativeButton={false}
+                    render={<Link href="/register-features" prefetch={false} />}
+                    variant="outline"
+                >
+                    Manage Plan Features
+                </Button>
+                <Button
+                    nativeButton={false}
+                    render={<Link href="/verify-professionals" prefetch={false} />}
+                    variant="outline"
+                >
+                    Verify Professionals
+                </Button>
+                <Button
+                    nativeButton={false}
+                    render={<Link href="/assign-students" prefetch={false} />}
+                    variant="outline"
+                >
+                    Assign Students
+                </Button>
             </div>
             <p>Total number of students: {totalStudents}</p>
             <p>Total number of active students: {activeStudents}</p>

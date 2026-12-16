@@ -15,7 +15,13 @@ export function CurrentWorkoutsSection({ workouts }: { workouts: CurrentWorkouts
                 <div className="rounded-lg border border-border bg-card p-6 text-center">
                     <h2 className="font-semibold text-card-foreground">No active workout scheduled</h2>
                     <p className="mt-1 text-sm text-muted-foreground">Would you like to request a workout?</p>
-                    <Link href="/request-workout"><Button className="mt-3">Request Workout</Button></Link>
+                    <Button
+                        nativeButton={false}
+                        render={<Link href="/request-workout" prefetch={false} />}
+                        className="mt-3"
+                    >
+                        Request Workout
+                    </Button>
                 </div>
             )}
         </section>
