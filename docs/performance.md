@@ -205,11 +205,16 @@ Implemented in `src/db/index.ts`:
     against Supabase's transaction pooler in testing. Keep at least `2`.
   - Locally connected to remote Supabase, `DB_POOL_MAX=4` lets independent
     `Promise.all` branches overlap their RTTs.
-  - On Vercel Fluid Compute with moderate traffic, `DB_POOL_MAX=3` can run all
-    three catalog queries in parallel; watch Supabase connection errors before
-    raising it further.
+  - On Vercel Fluid Compute with moderate traffic, raising `DB_POOL_MAX` can
+    help concurrency, but watch Supabase connection errors before raising it.
 - Keep using the **transaction pooler on port `6543`** in Vercel; do not use
-  the direct port `5432` connection string on serverless.
+  the direct port `5432` connection string on serverless. If `postgres.js`
+  still reports timeouts/pipelining stalls during cold starts, try the
+  session-mode pooler on port `5432` with `DB_POOL_MAX=2` (free-tier session
+  mode has a small project-wide client cap, so do not raise it).
+- **`fetch_types: false`** skips postgres.js's per-connection type
+  introspection query. The schema uses only built-in Postgres types, so this
+  saves a cold-start round-trip.
 - `idle_timeout: 20` closes idle connections; `connect_timeout: 10` fails fast.
 
 ### 5. Query and application optimizations (implemented)
@@ -224,7 +229,9 @@ Implemented in `src/db/index.ts`:
   into one SQL statement.
 - Student and professional dashboards no longer fetch the profile twice; the
   professional profile query returns the name/email needed by the dashboard.
-- Plans page runs the catalog fetch and session lookup concurrently.
+- `getPlansWithFeatures` loads plans, included features, and all features in
+  **one** JSON-aggregated statement; the plans page runs that catalog query
+  concurrently with the session lookup.
 - Register-workout page fetches exercises (with muscles) and assigned students
   concurrently and uses one query for the exercise catalog.
 

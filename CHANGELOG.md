@@ -22,6 +22,9 @@ Notable changes to Gym ERP are documented here. This file follows [Keep a Change
 
 ### Changed
 
+- Consolidated the plans/features catalog into a single JSON query and
+  disabled postgres.js per-connection type introspection (`fetch_types: false`)
+  to reduce cold-start round-trips and Supabase statement timeouts.
 - Added indexes for hot query paths and foreign keys across the Drizzle schema.
 - Consolidated dashboard, workout, and membership queries to reduce database
   round-trips; bounded dashboard workout history to the latest 100 sessions.

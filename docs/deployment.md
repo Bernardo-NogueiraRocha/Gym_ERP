@@ -152,10 +152,13 @@ Do not add self-service administrator registration.
   links (`/`, `/plans`, `/account`, `/sign-out`) opt out of prefetching so
   visiting one page does not trigger background renders, database queries, or
   redirects for those routes.
-- If `/plans` returns `500`, verify `DATABASE_URL` reaches the production
-  database, the schema is pushed (`npm run db:push`), and reference data exists
-  (`npm run db:init`). The page itself tolerates transient session/membership
-  lookup failures and still renders the public catalog.
+- If `/plans` returns `500` with `57014 canceling statement due to statement
+  timeout`, verify `DATABASE_URL` reaches the production database, the schema
+  is pushed (`npm run db:push`), and reference data exists (`npm run db:init`).
+  Plans now load in a single catalog query with `fetch_types: false` to avoid
+  cold-start contention; if timeouts persist on the transaction pooler, check
+  the Supabase region/activity (free projects pause after inactivity) or try
+  the session-mode pooler with `DB_POOL_MAX=2`.
 - If `/sign-out` appears in logs without a user clicking it, it is usually a
   stale deployment prefetching the link; the current code disables prefetching
   for sign-out links.

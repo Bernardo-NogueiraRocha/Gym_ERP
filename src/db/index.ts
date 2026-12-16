@@ -47,6 +47,9 @@ function createDatabase() {
   const client = postgres(url, {
     prepare: shouldPrepareStatements(url),
     max: getPoolMax(),
+    // The schema only uses built-in Postgres types. Skipping postgres.js's
+    // per-connection type introspection saves a round-trip on cold starts.
+    fetch_types: false,
     idle_timeout: 20,
     connect_timeout: 10,
   });
