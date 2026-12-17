@@ -7,7 +7,8 @@ development, Vercel (Hobby/free), and Supabase (free tier).
 ## Status
 
 - **Implemented:** read-only benchmark (`npm run db:perf`), disposable synthetic
-  dataset setup (`npm run db:perf:setup`), schema indexes, consolidated page
+  dataset setup (`npm run db:perf:setup`) and cleanup (`npm run db:perf:clear`),
+  schema indexes, consolidated page
   queries, bounded workout history, configurable pool/prepared statements, and
   Vercel function region alignment (`vercel.json`).
 - **Proposed / optional:** Next.js data-cache caching for the shared plan /
@@ -26,8 +27,17 @@ npm run db:perf -- --url postgresql://postgres:postgrespassword@localhost:5432/g
 # 3. Benchmark an existing database (uses DATABASE_URL; read-only, no writes).
 npm run db:perf -- --rounds 5 --no-explain
 
+# 4. Drop the disposable performance database when you are done.
+npm run db:perf:clear
+
 # Options: --url <url> --rounds 20 --cold 2 --no-explain --json --help
 ```
+
+`db:perf:clear` drops the disposable database (default target matches
+`db:perf:setup`: `PERF_DATABASE_URL` or the local `gym_erp_perf` URL). It only
+drops databases whose name contains `perf` and refuses non-local hosts unless
+`--allow-non-local` is passed. Use `--url <url>` to target another disposable
+performance database.
 
 The default target for `db:perf` is `DATABASE_URL` (the `--url` flag overrides
 it). `db:perf:setup` defaults to

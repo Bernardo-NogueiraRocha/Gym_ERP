@@ -98,6 +98,7 @@ This starts PostgreSQL and the containerized application on port 3000. To stop t
 | `npm run db:seed` | **Destructive** development seed; requires `ALLOW_DESTRUCTIVE_SEED=1` and refuses to run in production |
 | `npm run db:perf:setup` | Create/refresh a disposable local synthetic dataset for benchmarking |
 | `npm run db:perf` | Read-only database performance benchmark (see [docs/performance.md](docs/performance.md)) |
+| `npm run db:perf:clear` | **Destructive** drop the disposable performance-testing database |
 | `npm test` | Run unit and integration tests |
 
 ## Roles

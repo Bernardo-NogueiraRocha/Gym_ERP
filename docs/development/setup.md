@@ -63,6 +63,7 @@ Open [http://localhost:3000](http://localhost:3000). To run the full containeriz
 | `npm run db:seed` | Destructive development seed; use only on a disposable database |
 | `npm run db:perf:setup` | Create/refresh a disposable local synthetic database for performance testing |
 | `npm run db:perf` | Read-only database performance benchmark (see [Database performance](../performance.md)) |
+| `npm run db:perf:clear` | Destructive: drop the disposable performance database (`--url` to override target) |
 
 ## Troubleshooting
 

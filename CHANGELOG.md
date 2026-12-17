@@ -6,8 +6,9 @@ Notable changes to Gym ERP are documented here. This file follows [Keep a Change
 
 ### Added
 
-- Read-only database performance benchmark (`npm run db:perf`) and disposable
-  synthetic dataset setup (`npm run db:perf:setup`), documented in
+- Read-only database performance benchmark (`npm run db:perf`), disposable
+  synthetic dataset setup (`npm run db:perf:setup`), and cleanup command
+  (`npm run db:perf:clear`) to drop the performance database, documented in
   `docs/performance.md`.
 
 ### Fixed
